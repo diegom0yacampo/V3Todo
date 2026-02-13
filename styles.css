@@ -1,0 +1,623 @@
+/* =========================================
+   VARIABLES GLOBALES (:root)
+   Aquí definimos los colores y efectos que se usarán en todo el sitio.
+   Esto facilita cambiar el tema visual modificando solo estos valores.
+   ========================================= */
+:root {
+    /* Tema Premium Glassmorphism */
+    --bg-color: #0f1014;
+    /* Color de fondo de respaldo */
+    --text-color: #f9f9f9;
+    /* Color de texto principal (casi blanco) */
+    --primary-blue: #ffffff;
+    /* Azul neón para acentos */
+    --secondary-purple: #bd00ff;
+    /* Morado neón para acentos */
+
+    /* Variables para el efecto de vidrio (Glass) */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    /* Fondo semitransparente */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    /* Borde sutil semitransparente */
+    --glass-highlight: rgba(255, 255, 255, 0.2);
+    /* Brillo */
+
+    /* Efectos de sombra neón y transiciones */
+    --shadow-neon: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(189, 0, 255, 0.3);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Movimiento suave con rebote */
+}
+
+/* =========================================
+   RESET GLOBAL
+   Elimina los márgenes y rellenos por defecto de todos los navegadores
+   para tener un control total del diseño.
+   ========================================= */
+* {
+    box-sizing: border-box;
+    /* El padding y border no aumentan el ancho total del elemento */
+    margin: 0;
+    padding: 0;
+}
+
+/*   ESTILOS DEL BODY
+   Configuración de la fuente, el fondo animado y la estructura base. */
+body {
+    /* Tipografía moderna*/
+    font-family: 'Inter', -apple-system, sans-serif;
+
+    /* Fondo que cambia de color */
+    background: linear-gradient(-25deg, #000000, #7b7b7e, #000000, #565151);
+    background-size: 400% 400%;
+    /* Ampliamos el fondo para poder animarlo */
+    animation: gradient-animation 15s ease infinite;
+    /* Animación lenta y continua del fondo */
+
+    color: var(--text-color);
+    overflow-x: hidden;
+    /* Evita el scroll horizontal indeseado */
+    min-height: 100vh;
+    /* Asegura que ocupe al menos toda la altura de la pantalla */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Animación del fondo */
+@keyframes gradient-animation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/*   HEADER (ENCABEZADO)
+   Barra de navegación superior con efecto de desenfoque (blur).*/
+header {
+    height: 70px;
+    background-color: rgba(0, 0, 0, 0.1);
+    /* Fondo casi transparente */
+    backdrop-filter: blur(8px);
+    /* Efecto de vidrio */
+    -webkit-backdrop-filter: blur(8px);
+    /* Centra verticalmente los elementos */
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+
+    /* Hace que el header se quede fijo al hacer scroll */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    /* Se asegura de estar por encima de todo */
+}
+
+/* Logotipo */
+.logo {
+    width: 80px;
+    height: auto;
+    cursor: pointer;
+    display: block;
+}
+
+.logo img {
+    width: 100%;
+    display: block;
+}
+
+/*   MENÚ DE NAVEGACIÓN
+   Enlaces del menú principal con animación de subrayado al pasar el mouse.*/
+.nav-menu {
+    display: flex;
+    flex: 1;
+    /* Ocupa el espacio restante entre el logo y el perfil */
+    margin-left: 70px;
+    align-items: center;
+}
+
+.nav-menu a,
+.nav-menu button {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: rgb(249, 249, 249);
+    font-size: 13px;
+    letter-spacing: 1.42px;
+    /* Espaciado entre letras para estilo cinematográfico */
+    line-height: 1.08;
+    white-space: nowrap;
+    position: relative;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    font-family: inherit;
+}
+
+/* Contenedor para la animación del subrayado */
+.nav-menu a span,
+.nav-menu button span {
+    position: relative;
+}
+
+/* La línea debajo del texto (inicialmente invisible) */
+.nav-menu a span:after,
+.nav-menu button span:after {
+    content: "";
+    height: 2px;
+    background: white;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    opacity: 0;
+    transform-origin: left center;
+    transform: scaleX(0);
+    /* Inicialmente ancho 0 */
+    transition: all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s;
+    visibility: hidden;
+    width: auto;
+}
+
+/* Animación al pasar el mouse: la línea crece */
+.nav-menu a:hover span:after,
+.nav-menu button:hover span:after {
+    transform: scaleX(1);
+    /* Crece al 100% del ancho */
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Estado activo (página actual) */
+.nav-menu a.active span:after,
+.nav-menu button.active span:after {
+    transform: scaleX(1);
+    visibility: visible;
+    opacity: 1;
+}
+
+/* =========================================
+   PERFIL DE USUARIO / BOTÓN SIGN UP
+   ========================================= */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    cursor: pointer;
+}
+
+.sign-up-link {
+    font-weight: bold;
+    color: #f9f9f9;
+    background-color: transparent;
+    margin-bottom: 12px;
+    width: 100%;
+    letter-spacing: 1.5px;
+    font-size: 18px;
+    padding: 16.5px 0;
+    border: 2px solid white;
+    /* Borde sólido blanco */
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.sign-up-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    /* Fondo sutil al hacer hover */
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+/*CONTENEDOR PRINCIPAL*/
+.container {
+    min-height: calc(100vh - 70px);
+    /* Altura total menos la altura del header */
+    padding: 0 calc(3.5vw + 5px);
+    /* Padding lateral responsivo */
+    position: relative;
+    overflow-x: hidden;
+}
+
+/*CARRUSEL PRINCIPAL*/
+.hero-slider {
+    margin: 30px auto 0;
+    width: 100%;
+    max-width: 1200px;
+    height: 350px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    /* Sombra profunda */
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+
+/* Efecto de brillo neón al pasar el mouse sobre el slider */
+.hero-slider:hover {
+    border: 1px solid var(--primary-blue);
+    box-shadow: var(--shadow-neon);
+    transform: scale(1.01);
+    /* Ligero aumento de tamaño */
+}
+
+/* Título dentro del slider */
+.hero-title {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    top: auto;
+    transform: none;
+    color: #ffffff;
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+    /* Sombra para leer mejor sobre imágenes */
+    width: auto;
+    text-align: left;
+    letter-spacing: 2px;
+    z-index: 10;
+}
+
+/* Etiqueta "Proximamente" */
+.coming-soon-badge {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    border: 1px solid white;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Estructura interna del slide */
+.carousel-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.5s ease-in-out;
+    overflow: hidden;
+}
+
+
+/* Imagen principal nítida sobre el fondo borroso */
+.hero-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Llena todo el espacio, recortando si es necesario */
+    object-position: center center;
+    mask-image: none;
+    filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.5));
+    /* Sombra para separar del fondo */
+}
+
+/*BOTONES DE GÉNERO
+ Lista de categorías con estilo de cristal.*/
+.genre-buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite que los botones bajen de línea si no caben */
+    gap: 20px;
+    padding: 30px 0;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.genre-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 25px 35px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(15px);
+    /* Efecto vidrio fuerte */
+    min-width: 120px;
+    text-align: center;
+}
+
+.genre-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+    /* Efecto pop al pasar el mouse */
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.genre-btn.active {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Títulos de las secciones*/
+.row-title {
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+/*GRILLA DE PELÍCULAS
+Sistema de rejilla responsivo para mostrar los posters.*/
+.movies-grid {
+    display: grid;
+    /* Crea columnas automáticas. Mínimo 200px, máximo 1 fracción del espacio */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.movie-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 0;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    /* Recorta la imagen si se sale de los bordes redondeados */
+}
+
+/* Efecto hover en la tarjeta de película */
+.movie-card:hover {
+    transform: scale(1.1);
+    /* Crece considerablemente */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    border-color: rgba(255, 255, 255, 0.8);
+    /* Borde azul neón */
+}
+
+.movie-image {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+    /* Recorta la imagen para llenar el espacio */
+    border-radius: 10px;
+}
+
+.movie-title {
+    color: white;
+    font-size: 1.1rem;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.movie-type,
+.movie-genre {
+    color: rgba(255, 255, 255, 0.7);
+    /* Texto grisáceo */
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+.movie-genre {
+    color: rgba(255, 255, 255, 0.5);
+    /* Texto aún más tenue */
+    font-size: 0.9rem;
+}
+
+.no-results {
+    text-align: center;
+    color: white;
+    font-size: 1.2rem;
+    padding: 40px;
+}
+
+/*MODAL (VENTANA EMERGENTE) DE DETALLES
+   Estilos para la ventana que se abre al hacer clic en una película.*/
+.movie-modal {
+    position: fixed;
+    /* Fijo en la pantalla */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    /* Fondo negro casi opaco para tapar el sitio */
+    z-index: 1000;
+    /* Por encima de todo */
+    display: flex;
+    align-items: center;
+    /* Centrado vertical */
+    justify-content: center;
+    /* Centrado horizontal */
+    animation: fadeIn 0.3s ease;
+    /* Aparece suavemente */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95));
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    color: white;
+    font-size: 30px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* Botón circular */
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Imagen de fondo del modal */
+.modal-background {
+    width: 100%;
+    height: 400px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center top;
+    position: relative;
+    /* Máscara de gradiente: hace que la imagen se desvanezca hacia abajo */
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.modal-info {
+    padding: 40px;
+    margin-top: -100px;
+    /* Superpone el texto sobre la parte inferior de la imagen desvanecida */
+    position: relative;
+    z-index: 5;
+}
+
+.modal-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+.modal-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.modal-type,
+.modal-year {
+    background: rgba(255, 255, 255, 0.2);
+    /* Etiqueta con fondo translúcido */
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.modal-genre {
+    color: rgba(255, 255, 255, 0.7);
+    padding: 5px 0;
+}
+
+.modal-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+}
+
+/* Botones de acción dentro del modal (Play) */
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.modal-buttons button {
+    padding: 15px 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Botón "Reproducir" */
+.play-btn {
+    background: white;
+    color: black;
+}
+
+.play-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.05);
+}
+
+.add-list-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.add-list-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.sort-dropdown {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 8px 15px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    outline: none;
+    transition: var(--transition);
+}
+
+.sort-dropdown:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.sort-dropdown option {
+    background: #1a1b21;
+    color: white;
+}
+
+.section-header {
+    padding: 0 20px;
+}
